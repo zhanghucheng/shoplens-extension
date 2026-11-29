@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ShopLens — Shopify Store Inspector, App Detector & CSV Product Exporter</title>
   <meta name="description" content="Spy on any Shopify store in one click. Detect installed Shopify apps, theme name, best-selling products, pricing insights, and export full product catalogs to CSV." />
-  <link rel="canonical" href="https://zhanghucheng.github.io/shoplens-extension/" />
+  <link rel="canonical" href="https://shoplens.meloza.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ShopLens — Shopify Store Inspector, App Detector &amp; CSV Exporter" />
   <meta property="og:description" content="Inspect any Shopify store's theme, 50+ installed apps, best-selling products, and export full catalogs to CSV in 1 click." />
-  <meta property="og:url" content="https://zhanghucheng.github.io/shoplens-extension/" />
+  <meta property="og:url" content="https://shoplens.meloza.app/" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
@@ -18,7 +18,7 @@
     "name": "ShopLens",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Chrome",
-    "url": "https://zhanghucheng.github.io/shoplens-extension/",
+    "url": "https://shoplens.meloza.app/",
     "description": "Chrome extension to inspect Shopify store themes, detect 50+ apps and pixels, view best-sellers, and export full product catalogs to CSV.",
     "offers": [
       { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -287,15 +287,16 @@
       document.getElementById("slFbMail").addEventListener("click", () => {
         const { cat, msg } = getVal();
         if (!msg) return alert("Please enter your message first.");
-        location.href = `mailto:support@shoplens.app?subject=${encodeURIComponent("[ShopLens " + cat + "]")}&body=${encodeURIComponent(msg)}`;
+        location.href = `mailto:support@meloza.app?subject=${encodeURIComponent("[ShopLens " + cat + "]")}&body=${encodeURIComponent(msg)}`;
       });
     })();
   </script>
 
   <footer class="container">
-    <div>© 2026 ShopLens. Independent tool, not affiliated with Shopify Inc.</div>
+    <div>© 2026 ShopLens (meloza.app). Independent tool, not affiliated with Shopify Inc. · Support: <a href="mailto:support@meloza.app" style="margin-left:4px;">support@meloza.app</a></div>
     <div>
       <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
       <a href="https://github.com/zhanghucheng/shoplens-extension">GitHub</a>
     </div>
   </footer>
