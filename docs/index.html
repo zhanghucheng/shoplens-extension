@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopLens — Shopify Store Inspector, App Detector & CSV Product Exporter</title>
+  <meta name="description" content="Spy on any Shopify store in one click. Detect installed Shopify apps, theme name, best-selling products, pricing insights, and export full product catalogs to CSV." />
+  <style>
+    :root {
+      --bg: #080c14;
+      --surface: #111827;
+      --surface-2: #1a2335;
+      --border: #253147;
+      --text: #f3f6fb;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --indigo: #6366f1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(8, 12, 20, 0.88);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 800; font-size: 19px; display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); }
+    .logo-dot { width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg, var(--accent), var(--indigo)); }
+    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-outline { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .hero {
+      padding: 84px 0 64px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 620px;
+      margin: 0 auto 30px;
+    }
+    .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin: 48px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .section-title { text-align: center; font-size: 28px; margin: 64px 0 12px; }
+    .section-sub { text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 36px; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      max-width: 760px;
+      margin: 0 auto 64px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), var(--surface));
+    }
+    .price-num { font-size: 38px; font-weight: 800; }
+    .price-num span { font-size: 14px; color: var(--muted); font-weight: 500; }
+    .price-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+    .price-list li strong { color: var(--text); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#"><span class="logo-dot"></span>ShopLens</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+        <a class="btn btn-primary" style="padding:8px 16px;font-size:13px;" href="#pricing">Add to Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Chrome Extension for Shopify Sellers &amp; DTC Researchers</span>
+      <h1>Inspect Any Shopify Store’s Tech Stack, Best-Sellers &amp; Catalog in 1 Click</h1>
+      <p>Stop guessing how winning Shopify brands convert. Instantly reveal their theme, 50+ installed apps, top-selling products, pricing range, and export clean CSVs — 100% locally in your browser.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#pricing">Install Free Chrome Extension</a>
+        <a class="btn btn-outline" href="#features">Explore Features</a>
+      </div>
+      <div class="hero-note">Privacy-first · Zero background tracking · Runs only when you click</div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Everything You Need to Reverse-Engineer Winning Stores</h2>
+      <p class="section-sub">Built for dropshippers, DTC founders, and e-commerce agencies doing daily product &amp; competitor research.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🔍 50+ Shopify App &amp; Pixel Detector</h3>
+          <p>Instantly see if a store uses Klaviyo, Loox, Judge.me, Recharge, PageFly, Gorgias, Triple Whale, Meta Pixel, TikTok Pixel, or Klarna — neatly grouped by category.</p>
+        </div>
+        <div class="card">
+          <h3>🏆 Best-Sellers &amp; Pricing Intel</h3>
+          <p>Pull live best-selling products, newest launches, min/median/max price distributions, and discount percentages directly from public storefront data.</p>
+        </div>
+        <div class="card">
+          <h3>📊 1-Click Analytics &amp; Shopify CSV Export</h3>
+          <p>Export clean Excel-ready Analytics CSVs (UTF-8 BOM) or official Shopify Product Import CSVs with SKUs, variants, tags, and image URLs in seconds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <p class="section-sub">Start free forever. Upgrade only when you need unlimited full-catalog exports.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div><strong>Free</strong></div>
+          <div class="price-num">$0 <span>/ forever</span></div>
+          <ul class="price-list">
+            <li>✓ Unlimited Shopify store &amp; theme detection</li>
+            <li>✓ 50+ app &amp; tracking pixel detection</li>
+            <li>✓ Best-sellers &amp; newest products preview</li>
+            <li>✓ Export up to <strong>25 products</strong> to Analytics CSV</li>
+            <li>✓ Save up to 3 stores to Watchlist</li>
+          </ul>
+          <a class="btn btn-outline" href="https://chromewebstore.google.com/" target="_blank" rel="noopener">Install Free</a>
+        </div>
+        <div class="price-card featured">
+          <div><strong>Pro</strong></div>
+          <div class="price-num">$19 <span>/ month (or $149/yr)</span></div>
+          <ul class="price-list">
+            <li>✓ Everything in Free</li>
+            <li>✓ <strong>Unlimited</strong> full-catalog pagination &amp; CSV export</li>
+            <li>✓ Official <strong>Shopify Product Import CSV</strong> format</li>
+            <li>✓ Unlimited saved competitor Watchlist</li>
+            <li>✓ Priority updates &amp; email support</li>
+          </ul>
+          <a class="btn btn-primary" href="https://www.creem.io/" target="_blank" rel="noopener">Upgrade to Pro</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© 2026 ShopLens. Independent tool, not affiliated with Shopify Inc.</div>
+    <div>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://github.com/">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

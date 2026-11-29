@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopLens — Shopify Store Inspector</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon32.png" alt="ShopLens" class="brand-icon" />
+      <div>
+        <div class="brand-name">ShopLens <span id="planBadge" class="badge badge-free">FREE</span></div>
+        <div id="storeHost" class="brand-sub">Analyzing active tab...</div>
+      </div>
+    </div>
+    <button id="btnWatch" class="icon-btn" title="Save store to Watchlist" hidden>☆ Save</button>
+  </header>
+
+  <!-- Loading State -->
+  <section id="loadingState" class="state-box">
+    <div class="spinner"></div>
+    <p>Scanning storefront metadata, apps &amp; catalog…</p>
+  </section>
+
+  <!-- Not a Shopify Store State -->
+  <section id="notShopifyState" class="state-box" hidden>
+    <div class="state-emoji">🛍️</div>
+    <h3>Not a Shopify Store</h3>
+    <p id="notShopifyMsg">Open any Shopify storefront (e.g. Gymshark, Allbirds, ColourPop) and click ShopLens to inspect its theme, installed apps, best-sellers, and export products.</p>
+    <div class="sample-links">
+      <button class="chip-btn" data-open="https://www.allbirds.com">Try Allbirds</button>
+      <button class="chip-btn" data-open="https://www.gymshark.com">Try Gymshark</button>
+      <button class="chip-btn" data-open="https://www.mvmt.com">Try MVMT</button>
+    </div>
+  </section>
+
+  <!-- Main Dashboard -->
+  <main id="dashboard" hidden>
+    <nav class="tabs">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="apps">Apps <span id="appsCount" class="pill">0</span></button>
+      <button class="tab" data-tab="products">Products <span id="prodCount" class="pill">0</span></button>
+      <button class="tab" data-tab="watchlist">Saved</button>
+      <button class="tab" data-tab="pro">Pro</button>
+    </nav>
+
+    <!-- Tab 1: Overview -->
+    <section id="tab-overview" class="panel active">
+      <div class="store-card">
+        <div class="store-row">
+          <div>
+            <div id="ovStoreName" class="store-title">—</div>
+            <div id="ovShopDomain" class="store-domain">—</div>
+          </div>
+          <span class="verified-pill">✓ Shopify</span>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Theme</span>
+            <span id="ovTheme" class="meta-val">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Currency / Locale</span>
+            <span id="ovCurrency" class="meta-val">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Detected Apps</span>
+            <span id="ovAppsTotal" class="meta-val">0</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Catalog Loaded</span>
+            <span id="ovProdTotal" class="meta-val">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-lbl">Min Price</div>
+          <div id="kpiMin" class="kpi-num">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Median Price</div>
+          <div id="kpiMed" class="kpi-num">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Max Price</div>
+          <div id="kpiMax" class="kpi-num">—</div>
+        </div>
+      </div>
+
+      <div class="action-box">
+        <div class="action-head">
+          <span>Quick Export</span>
+          <span id="exportLimitNote" class="muted">Free: up to 25 products</span>
+        </div>
+        <div class="btn-row">
+          <button id="btnExportAnalytics" class="btn btn-primary">⬇ Analytics CSV</button>
+          <button id="btnExportShopify" class="btn btn-secondary">⬇ Shopify Import CSV</button>
+        </div>
+        <div id="exportStatus" class="status-msg" hidden></div>
+      </div>
+
+      <div id="ovSocialsBox" class="socials-row" hidden></div>
+    </section>
+
+    <!-- Tab 2: Apps -->
+    <section id="tab-apps" class="panel">
+      <div id="appsContainer" class="apps-list"></div>
+    </section>
+
+    <!-- Tab 3: Products & Best Sellers -->
+    <section id="tab-products" class="panel">
+      <div class="prod-toolbar">
+        <input id="prodSearch" type="text" placeholder="Search title, vendor, type..." />
+        <select id="prodSort">
+          <option value="bestselling">Best Sellers</option>
+          <option value="newest">Newest First</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="price-asc">Price: Low → High</option>
+        </select>
+      </div>
+      <div id="prodList" class="prod-list"></div>
+      <div class="prod-footer">
+        <button id="btnLoadAll" class="btn btn-secondary btn-sm">Fetch Full Catalog (All Pages)</button>
+        <span id="prodFooterNote" class="muted"></span>
+      </div>
+    </section>
+
+    <!-- Tab 4: Watchlist -->
+    <section id="tab-watchlist" class="panel">
+      <div class="section-intro">Saved competitor stores for quick re-inspection.</div>
+      <div id="watchlistContainer" class="watchlist"></div>
+    </section>
+
+    <!-- Tab 5: Pro & License -->
+    <section id="tab-pro" class="panel">
+      <div class="pro-hero">
+        <div class="pro-title">Upgrade to ShopLens Pro</div>
+        <p class="pro-desc">Unlock unlimited full-catalog CSV exports (10,000+ SKUs), official Shopify Import CSV format, and unlimited competitor watchlist slots.</p>
+        <ul class="pro-list">
+          <li>✓ Unlimited product catalog pagination &amp; export</li>
+          <li>✓ Clean Analytics CSV + Shopify Import CSV</li>
+          <li>✓ Unlimited saved competitor stores</li>
+          <li>✓ Priority updates &amp; lifetime bug fixes</li>
+        </ul>
+        <div class="btn-row">
+          <button id="btnBuyMonthly" class="btn btn-primary">Pro Monthly — $19/mo</button>
+          <button id="btnBuyYearly" class="btn btn-secondary">Yearly — $149/yr</button>
+        </div>
+      </div>
+
+      <div class="license-box">
+        <label for="licenseInput">Already have a Creem License Key?</label>
+        <div class="license-row">
+          <input id="licenseInput" type="text" placeholder="SL-PRO-XXXX-XXXX" />
+          <button id="btnActivate" class="btn btn-secondary btn-sm">Activate</button>
+        </div>
+        <div id="licenseStatus" class="status-msg" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
