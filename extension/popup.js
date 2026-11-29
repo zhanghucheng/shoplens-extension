@@ -347,6 +347,56 @@ async function init() {
   $("btnBuyMonthly").addEventListener("click", () => chrome.tabs.create({ url: CONFIG.CREEM_CHECKOUT_MONTHLY_URL }));
   $("btnBuyYearly").addEventListener("click", () => chrome.tabs.create({ url: CONFIG.CREEM_CHECKOUT_YEARLY_URL }));
 
+  const buildFeedbackPayload = () => {
+    const type = $("fbType").value;
+    const msg = ($("fbMessage").value || "").trim();
+    const email = ($("fbEmail").value || "").trim();
+    const attach = $("fbAttachHost").checked;
+    const meta = [
+      `Version: ShopLens v${CONFIG.VERSION}`,
+      `Plan: ${isPro ? "Pro" : "Free"}`,
+      attach && storeInfo ? `Store: ${storeInfo.hostname} (Theme: ${storeInfo.themeName})` : null,
+      email ? `Reply Email: ${email}` : null
+    ].filter(Boolean).join("\n");
+    return { type, msg, email, meta };
+  };
+
+  $("btnFbSubmit").addEventListener("click", async () => {
+    const { type, msg, email, meta } = buildFeedbackPayload();
+    if (!msg) return showStatus("fbStatus", "Please describe the issue or suggestion first.", true);
+
+    if (CONFIG.FEEDBACK_ENDPOINT) {
+      showStatus("fbStatus", "Sending feedback...");
+      try {
+        const res = await fetch(CONFIG.FEEDBACK_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ product: "ShopLens", type, message: msg, email, meta })
+        });
+        if (res.ok) {
+          $("fbMessage").value = "";
+          return showStatus("fbStatus", "Thank you! Feedback received.");
+        }
+      } catch {}
+    }
+
+    const title = encodeURIComponent(`[${type}] ${msg.slice(0, 60)}`);
+    const body = encodeURIComponent(`### Feedback Details\n${msg}\n\n### Context\n${meta}`);
+    const label = encodeURIComponent(type === "bug" ? "bug" : "user-feedback");
+    chrome.tabs.create({ url: `${CONFIG.GITHUB_ISSUES_URL}?title=${title}&body=${body}&labels=${label}` });
+    $("fbMessage").value = "";
+    showStatus("fbStatus", "Opened pre-filled feedback form. Thank you for helping improve ShopLens!");
+  });
+
+  $("btnFbEmail").addEventListener("click", () => {
+    const { type, msg, meta } = buildFeedbackPayload();
+    if (!msg) return showStatus("fbStatus", "Please enter your feedback first.", true);
+    const subj = encodeURIComponent(`[ShopLens ${type}] Feedback`);
+    const body = encodeURIComponent(`${msg}\n\n---\n${meta}`);
+    chrome.tabs.create({ url: `mailto:${CONFIG.SUPPORT_EMAIL}?subject=${subj}&body=${body}` });
+    showStatus("fbStatus", "Opened email draft.");
+  });
+
   $("btnLoadAll").addEventListener("click", async () => {
     const btn = $("btnLoadAll");
     btn.disabled = true;

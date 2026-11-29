@@ -43,6 +43,7 @@
       <button class="tab" data-tab="apps">Apps <span id="appsCount" class="pill">0</span></button>
       <button class="tab" data-tab="products">Products <span id="prodCount" class="pill">0</span></button>
       <button class="tab" data-tab="watchlist">Saved</button>
+      <button class="tab" data-tab="feedback">Feedback</button>
       <button class="tab" data-tab="pro">Pro</button>
     </nav>
 
@@ -133,6 +134,34 @@
     <section id="tab-watchlist" class="panel">
       <div class="section-intro">Saved competitor stores for quick re-inspection.</div>
       <div id="watchlistContainer" class="watchlist"></div>
+    </section>
+
+    <!-- Tab 5: Feedback & Bug Report -->
+    <section id="tab-feedback" class="panel">
+      <div class="license-box">
+        <div class="action-head"><span>Report a Bug or Request an App</span></div>
+        <p class="section-intro" style="margin-bottom:8px;">Found a bug or a Shopify app we didn't detect? Tell us and we'll ship a fix fast.</p>
+        <label for="fbType">Category</label>
+        <select id="fbType" style="width:100%;margin-bottom:8px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:6px 9px;font-size:12px;">
+          <option value="bug">Bug Report</option>
+          <option value="missing-app">Missing Shopify App Detection</option>
+          <option value="feature">Feature Request</option>
+          <option value="billing">Billing / Pro License</option>
+        </select>
+        <label for="fbMessage">Details</label>
+        <textarea id="fbMessage" rows="4" placeholder="Describe the issue or app name (current store domain is attached automatically if checked below)..." style="width:100%;margin-bottom:8px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:7px 9px;font-size:12px;font-family:inherit;resize:vertical;"></textarea>
+        <label for="fbEmail">Your Email (optional, for reply)</label>
+        <input id="fbEmail" type="email" placeholder="you@example.com" style="width:100%;margin-bottom:8px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:6px 9px;font-size:12px;" />
+        <label style="display:flex;align-items:center;gap:6px;margin-bottom:10px;cursor:pointer;">
+          <input id="fbAttachHost" type="checkbox" checked style="width:auto;" />
+          <span>Attach current store hostname &amp; extension version</span>
+        </label>
+        <div class="btn-row">
+          <button id="btnFbSubmit" class="btn btn-primary">Submit Feedback</button>
+          <button id="btnFbEmail" class="btn btn-secondary">Send via Email</button>
+        </div>
+        <div id="fbStatus" class="status-msg" hidden></div>
+      </div>
     </section>
 
     <!-- Tab 5: Pro & License -->

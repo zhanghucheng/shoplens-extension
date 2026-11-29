@@ -5,6 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ShopLens — Shopify Store Inspector, App Detector & CSV Product Exporter</title>
   <meta name="description" content="Spy on any Shopify store in one click. Detect installed Shopify apps, theme name, best-selling products, pricing insights, and export full product catalogs to CSV." />
+  <link rel="canonical" href="https://zhanghucheng.github.io/shoplens-extension/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ShopLens — Shopify Store Inspector, App Detector &amp; CSV Exporter" />
+  <meta property="og:description" content="Inspect any Shopify store's theme, 50+ installed apps, best-selling products, and export full catalogs to CSV in 1 click." />
+  <meta property="og:url" content="https://zhanghucheng.github.io/shoplens-extension/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ShopLens",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Chrome",
+    "url": "https://zhanghucheng.github.io/shoplens-extension/",
+    "description": "Chrome extension to inspect Shopify store themes, detect 50+ apps and pixels, view best-sellers, and export full product catalogs to CSV.",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "price": "19", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #080c14;
@@ -144,6 +165,7 @@
       <div class="nav-links">
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
+        <a href="#feedback">Feedback</a>
         <a href="privacy.html">Privacy</a>
         <a class="btn btn-primary" style="padding:8px 16px;font-size:13px;" href="#pricing">Add to Chrome</a>
       </div>
@@ -212,7 +234,63 @@
         </div>
       </div>
     </section>
+
+    <section id="feedback" style="max-width:680px;margin:0 auto 72px;">
+      <h2 class="section-title">Feedback &amp; Issue Tracker</h2>
+      <p class="section-sub">Found a bug, a missing Shopify app signature, or have a feature idea? Send it directly to the developer.</p>
+      <form id="slFbForm" class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <label style="font-size:12.5px;color:var(--muted);">Category
+            <select id="slFbCat" style="width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);">
+              <option value="bug">Bug Report</option>
+              <option value="missing-app">Missing Shopify App</option>
+              <option value="feature">Feature Request</option>
+              <option value="billing">Billing / Pro Support</option>
+            </select>
+          </label>
+          <label style="font-size:12.5px;color:var(--muted);">Your Email (optional)
+            <input id="slFbEmail" type="email" placeholder="you@example.com" style="width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);" />
+          </label>
+        </div>
+        <label style="font-size:12.5px;color:var(--muted);">Message
+          <textarea id="slFbMsg" rows="4" required placeholder="Describe the issue, store URL, or feature you want..." style="width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);font-family:inherit;"></textarea>
+        </label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary">Submit Issue on GitHub →</button>
+          <button type="button" id="slFbMail" class="btn btn-outline">Send via Email</button>
+        </div>
+        <div id="slFbNote" style="font-size:12.5px;color:#34d399;display:none;"></div>
+      </form>
+    </section>
   </main>
+
+  <script>
+    (function() {
+      const form = document.getElementById("slFbForm");
+      const getVal = () => ({
+        cat: document.getElementById("slFbCat").value,
+        email: document.getElementById("slFbEmail").value.trim(),
+        msg: document.getElementById("slFbMsg").value.trim()
+      });
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const { cat, email, msg } = getVal();
+        if (!msg) return;
+        const title = encodeURIComponent(`[${cat}] ${msg.slice(0, 60)}`);
+        const body = encodeURIComponent(`### Feedback\n${msg}\n\n### Context\nSource: Landing Page\n${email ? "Email: " + email : ""}`);
+        const label = encodeURIComponent(cat === "bug" ? "bug" : "user-feedback");
+        window.open(`https://github.com/zhanghucheng/shoplens-extension/issues/new?title=${title}&body=${body}&labels=${label}`, "_blank", "noopener");
+        const n = document.getElementById("slFbNote");
+        n.textContent = "Opened pre-filled GitHub Issue! Thank you for your feedback.";
+        n.style.display = "block";
+      });
+      document.getElementById("slFbMail").addEventListener("click", () => {
+        const { cat, msg } = getVal();
+        if (!msg) return alert("Please enter your message first.");
+        location.href = `mailto:support@shoplens.app?subject=${encodeURIComponent("[ShopLens " + cat + "]")}&body=${encodeURIComponent(msg)}`;
+      });
+    })();
+  </script>
 
   <footer class="container">
     <div>© 2026 ShopLens. Independent tool, not affiliated with Shopify Inc.</div>

@@ -12,5 +12,8 @@ export const CONFIG = {
   // Optional: set your own lightweight Cloudflare Worker proxy URL for Creem API key security
   LICENSE_PROXY_URL: "",
   LANDING_URL: "https://zhanghucheng.github.io/shoplens-extension/",
+  GITHUB_ISSUES_URL: "https://github.com/zhanghucheng/shoplens-extension/issues/new",
+  // Optional: set a Formspree / Cloudflare Worker URL to accept direct POST feedback without leaving the extension
+  FEEDBACK_ENDPOINT: "",
   SUPPORT_EMAIL: "support@shoplens.app"
 };
