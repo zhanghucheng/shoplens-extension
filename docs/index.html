@@ -3,269 +3,1526 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShopLens — Shopify Store Inspector, App Detector & CSV Product Exporter</title>
-  <meta name="description" content="Spy on any Shopify store in one click. Detect installed Shopify apps, theme name, best-selling products, pricing insights, and export full product catalogs to CSV." />
+  <title>ShopLens — Shopify Store Inspector, App Detector &amp; CSV Exporter</title>
+  <meta name="description" content="Inspect any Shopify store theme, detect 57+ installed apps and tracking pixels, analyze best-selling products, and export full Shopify Import CSVs locally in Chrome." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://shoplens.meloza.app/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#0d1218" />
+
+  <!-- Open Graph & Social Cards -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShopLens" />
   <meta property="og:title" content="ShopLens — Shopify Store Inspector, App Detector &amp; CSV Exporter" />
-  <meta property="og:description" content="Inspect any Shopify store's theme, 50+ installed apps, best-selling products, and export full catalogs to CSV in 1 click." />
+  <meta property="og:description" content="Reveal any Shopify store's theme, 57+ installed apps and pixels, best-selling products, and export clean Analytics or Shopify Import CSVs locally in Chrome." />
   <meta property="og:url" content="https://shoplens.meloza.app/" />
+  <meta property="og:image" content="https://shoplens.meloza.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ShopLens Chrome extension showing detected Shopify apps, theme, best-sellers, and CSV export preview" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShopLens — Shopify Store Inspector, App Detector &amp; CSV Exporter" />
+  <meta name="twitter:description" content="Privacy-first Manifest V3 Chrome extension to inspect Shopify themes, 57+ apps &amp; pixels, best-sellers, and full CSV catalogs." />
+  <meta name="twitter:image" content="https://shoplens.meloza.app/og-image.png" />
+
+  <!-- Fonts: Bricolage Grotesque (display) + Hanken Grotesk (body/UI) + JetBrains Mono (telemetry/CSV/SKUs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Structured Data (JSON-LD @graph for Google Search & AI Engines) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "ShopLens",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Chrome",
-    "url": "https://shoplens.meloza.app/",
-    "description": "Chrome extension to inspect Shopify store themes, detect 50+ apps and pixels, view best-sellers, and export full product catalogs to CSV.",
-    "offers": [
-      { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      { "@type": "Offer", "price": "19", "priceCurrency": "USD" }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://shoplens.meloza.app/#website",
+        "name": "ShopLens",
+        "url": "https://shoplens.meloza.app/",
+        "description": "Chrome extension for Shopify store theme detection, 57+ app and tracking pixel identification, best-seller analysis, and CSV product catalog export."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://shoplens.meloza.app/#organization",
+        "name": "ShopLens",
+        "url": "https://shoplens.meloza.app/",
+        "email": "support@meloza.app",
+        "logo": "https://shoplens.meloza.app/favicon.svg"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://shoplens.meloza.app/#software",
+        "name": "ShopLens",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "E-commerce Competitor Research",
+        "operatingSystem": "Google Chrome, Chromium, Brave, Edge",
+        "url": "https://shoplens.meloza.app/",
+        "publisher": { "@id": "https://shoplens.meloza.app/#organization" },
+        "description": "Privacy-first Manifest V3 Chrome extension to inspect Shopify store themes, detect 57+ installed apps and ad pixels (Klaviyo, Loox, Judge.me, Recharge, PageFly, Gorgias, Triple Whale, Meta Pixel, TikTok Pixel), view best-sellers, and export Analytics or Shopify Product Import CSVs locally.",
+        "featureList": [
+          "Instant Shopify theme name and store metadata detection",
+          "57+ Shopify app, BNPL, review, email/SMS, and tracking pixel signatures across 7 categories",
+          "Live best-selling and newest product sorting with min, median, and max price distribution",
+          "UTF-8 BOM Analytics CSV export for Excel and Google Sheets",
+          "Official Shopify Product Import CSV format with SKUs, variants, tags, and image URLs on Pro",
+          "100% local Manifest V3 execution using only activeTab, storage, and downloads permissions"
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "ShopLens Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://shoplens.meloza.app/#pricing"
+          },
+          {
+            "@type": "Offer",
+            "name": "ShopLens Pro Monthly",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.creem.io/test/payment/prod_6dMlkkJsyMGwkcV0pUavtN"
+          },
+          {
+            "@type": "Offer",
+            "name": "ShopLens Pro Yearly",
+            "price": "149",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.creem.io/test/payment/prod_3BJvyPrg8cO9ty5hPyUYWE"
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to inspect a Shopify store's theme, installed apps, and export products to CSV",
+        "totalTime": "PT30S",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Open any Shopify storefront in Chrome",
+            "text": "Navigate to any public Shopify store and click the ShopLens extension icon in your Chrome toolbar. ShopLens runs strictly on click with zero background scripts."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Inspect theme, 57+ apps, and best-sellers",
+            "text": "View the detected Shopify theme, categorized marketing/review/pixel scripts, and live best-selling products alongside min, median, and max price telemetry."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Export Analytics CSV or Shopify Product Import CSV",
+            "text": "Download up to 25 products free as an Excel-ready Analytics CSV, or paginate and export the full catalog in official Shopify Product Import CSV format with Pro."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does ShopLens detect Shopify themes and installed apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When you click the ShopLens icon, it inspects the active tab's publicly rendered storefront metadata, script tags, and window signatures locally against our database of 57+ Shopify apps, review widgets, subscriptions, BNPL providers, and ad pixels."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ShopLens track my browsing history or send store URLs to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ShopLens is built on Chrome Manifest V3 using only activeTab, storage, and downloads permissions. It does not inject background scripts on pages you do not inspect and never transmits your browsing history or inspected store data to external servers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Analytics CSV and Shopify Product Import CSV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Analytics CSV (available on Free up to 25 products and unlimited on Pro) exports clean spreadsheet columns with UTF-8 BOM encoding for Excel and Google Sheets: title, vendor, product type, price range, discount percentage, variants, and tags. Official Shopify Product Import CSV (Pro) formats handles, HTML descriptions, option values, SKUs, and image URLs to match Shopify's native importer specification."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does ShopLens compare to Koala Inspector or PPSPY?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ShopLens requires no account wall for store and app detection, executes 100% locally without harvesting your browsing history, includes 57+ categorized app and pixel signatures out of the box, and keeps Pro transparent at $19/month or $149/year with official Shopify Import CSV export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can ShopLens inspect stores that disable public /products.json endpoints?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ShopLens always reads only publicly accessible storefront data. If a merchant blocks public catalog JSON endpoints, theme and installed app/pixel detection still work from the rendered page, while product export respects the storefront's public access rules."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I activate ShopLens Pro after purchasing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Checkout and tax invoices are processed securely by Creem.io (Merchant of Record). Immediately after checkout, you receive a license key that you paste into the Pro tab inside the ShopLens Chrome popup to unlock unlimited full-catalog exports and unlimited Watchlist slots."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a Shopify app I care about is missing from the detector?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the Missing Shopify App form below or email support@meloza.app with an example storefront URL. New verified script signatures are added regularly in extension updates."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
+
+  <!--
+    Design System (derived from precision optical inspection instruments & e-commerce teardown labs):
+    - Canvas: oklch(0.145 0.015 235) deep optical graphite (#0d1218), elevated panel #141b23, 1px hairline #283444
+    - Ink: #eff4f9 primary (>14:1 contrast), #a9b7c6 secondary (>7.5:1 contrast)
+    - Singular Signal Accent: oklch(0.73 0.16 158) botanical emerald (#22c58b) strictly for live detection states & primary actions
+    - Display: Bricolage Grotesque | Body: Hanken Grotesk | Telemetry/CSV/SKUs: JetBrains Mono
+    - Signature interaction: Live interactive Chrome Extension Popup Simulator inspecting real sample DTC Shopify stores across Overview, Apps, Best-Sellers, and CSV Export tabs.
+  -->
   <style>
     :root {
-      --bg: #080c14;
-      --surface: #111827;
-      --surface-2: #1a2335;
-      --border: #253147;
-      --text: #f3f6fb;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --indigo: #6366f1;
+      --bg: oklch(0.145 0.015 235);
+      --panel: oklch(0.185 0.017 235);
+      --panel-2: oklch(0.225 0.018 235);
+      --line: oklch(0.30 0.018 235);
+      --line-strong: oklch(0.40 0.02 235);
+      --ink: oklch(0.955 0.008 235);
+      --muted: oklch(0.76 0.014 235);
+      --emerald: oklch(0.73 0.16 158);
+      --emerald-hover: oklch(0.79 0.16 158);
+      --emerald-ink: #052015;
+      --emerald-soft: oklch(0.25 0.055 158);
+      --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      font-synthesis: none;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 18px 0;
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    p { text-wrap: pretty; }
+    .mono, code, pre, td.num, th.num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums slashed-zero;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--emerald);
+      color: var(--emerald-ink);
+      padding: 10px 16px;
+      z-index: 100;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+    }
+    .skip-link:focus { left: 16px; }
+
+    /* Header */
+    .site-header {
       position: sticky;
       top: 0;
-      background: rgba(8, 12, 20, 0.88);
+      z-index: 40;
+      background: color-mix(in oklch, var(--bg) 90%, transparent);
       backdrop-filter: blur(12px);
-      z-index: 10;
+      border-bottom: 1px solid var(--line);
     }
-    .nav { display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-weight: 800; font-size: 19px; display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); }
-    .logo-dot { width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg, var(--accent), var(--indigo)); }
-    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 14px; }
-    .nav-links a { color: var(--muted); text-decoration: none; }
-    .nav-links a:hover { color: var(--text); }
-    .btn {
-      display: inline-block;
-      padding: 11px 22px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .brand svg { width: 28px; height: 28px; flex-shrink: 0; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a.nav-item {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-links a.nav-item:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Buttons (min 44px touch height) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border: 1px solid transparent;
       cursor: pointer;
-      border: none;
-      transition: transform 0.12s, opacity 0.15s;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
     }
-    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-primary { background: var(--accent); color: #052e16; }
-    .btn-outline { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--emerald);
+      color: var(--emerald-ink);
+    }
+    .btn-primary:hover { background: var(--emerald-hover); }
+    .btn-secondary {
+      background: var(--panel);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+    .btn-secondary:hover { border-color: var(--ink); }
+
+    /* Hero: Precision Optical Workbench */
     .hero {
-      padding: 84px 0 64px;
-      text-align: center;
+      padding: 56px 0 76px;
+      border-bottom: 1px solid var(--line);
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(34, 197, 139, 0.08), transparent 46%);
     }
-    .eyebrow {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      font-size: 12px;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.12fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .hero-copy { padding-top: 12px; }
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.2vw, 3.7rem);
+      line-height: 1.05;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+    .hero-lead {
+      font-size: 18px;
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 50ch;
+      margin-bottom: 30px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .hero-actions .btn { min-height: 48px; padding: 0 24px; font-size: 15.5px; }
+
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      max-width: 500px;
+    }
+    .tel-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
       font-weight: 600;
+      color: var(--ink);
+    }
+    .tel-label {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Interactive Chrome Extension Inspector Simulator (Signature Component) */
+    .browser-shell {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 24px 54px -24px rgba(0, 0, 0, 0.65);
+    }
+    .chrome-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #0b0f14;
+      border-bottom: 1px solid var(--line);
+    }
+    .url-switcher {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .store-pill {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .store-pill[aria-selected="true"] {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--ink);
+    }
+    .status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--emerald);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .ext-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+      overflow-x: auto;
+    }
+    .ext-tab {
+      min-height: 44px;
+      padding: 0 16px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ext-tab[aria-selected="true"] {
+      color: var(--ink);
+      border-bottom-color: var(--emerald);
+    }
+
+    .ext-stage {
+      padding: 22px;
+      min-height: 372px;
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
       margin-bottom: 18px;
     }
-    h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      max-width: 780px;
-      margin: 0 auto 18px;
+    .kv-cell {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
     }
-    .hero p {
+    .kv-k {
+      font-size: 12.5px;
       color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kv-v {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .price-band {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .price-band-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .price-bar-track {
+      height: 8px;
+      background: #0b0f14;
+      border-radius: 4px;
+      position: relative;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .price-bar-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 4px;
+      transition: width 0.25s ease;
+    }
+    .price-nums {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .app-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .app-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .app-chip span.cat {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .sku-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .sku-table th {
+      text-align: left;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sku-table td {
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .sku-table th.num, .sku-table td.num { text-align: right; white-space: nowrap; }
+    .disc-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--emerald);
+    }
+
+    .csv-code {
+      background: #090d12;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      color: #cfe3da;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Sections */
+    section.band { padding: 84px 0; border-bottom: 1px solid var(--line); }
+    section.band-alt { background: #10161e; }
+
+    .sec-head {
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.55rem);
+      line-height: 1.14;
+      margin-bottom: 12px;
+    }
+    .sec-head p {
       font-size: 17px;
-      max-width: 620px;
-      margin: 0 auto 30px;
+      color: var(--muted);
+      max-width: 60ch;
     }
-    .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .hero-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
-    .grid-3 {
+
+    /* Interactive 57-App Signature Directory (SEO Goldmine) */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--emerald);
+      color: var(--emerald-ink);
+      border-color: var(--emerald);
+    }
+
+    .dir-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
-      margin: 48px 0;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    .dir-item {
+      padding: 14px 16px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .dir-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .dir-cat {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* CSV Format Comparison */
+    .csv-split {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .csv-modes {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+    .csv-mode-btn {
+      text-align: left;
+      padding: 18px 16px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .csv-mode-btn[aria-selected="true"] {
+      background: var(--panel);
+      box-shadow: inset 3px 0 0 var(--emerald);
+    }
+    .csv-mode-title {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16.5px;
+      margin-bottom: 4px;
+    }
+    .csv-mode-desc {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .csv-stage {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
       padding: 24px;
     }
-    .card h3 { font-size: 17px; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 14px; }
-    .section-title { text-align: center; font-size: 28px; margin: 64px 0 12px; }
-    .section-sub { text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 36px; }
+    .csv-stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .csv-stage-head h3 { font-size: 20px; }
+
+    /* Privacy Permissions Ledger */
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 2px solid var(--ink);
+    }
+    .perm-col {
+      padding: 26px 26px 26px 0;
+      border-right: 1px solid var(--line);
+    }
+    .perm-col:not(:first-child) { padding-left: 26px; }
+    .perm-col:last-child { border-right: none; padding-right: 0; }
+    .perm-code {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-bottom: 12px;
+    }
+    .perm-col h3 { font-size: 19px; margin-bottom: 8px; }
+    .perm-col p { font-size: 15px; color: var(--muted); }
+
+    /* Competitor Comparison Table */
+    .compare-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--panel);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 15px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    .compare-table thead th {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .compare-table tbody td { color: var(--muted); }
+    .compare-table tbody td:first-child { color: var(--ink); font-weight: 500; }
+    .compare-table .col-sl {
+      background: rgba(34, 197, 139, 0.10);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-footnote {
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Pricing */
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-      max-width: 760px;
-      margin: 0 auto 64px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 920px;
     }
-    .price-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    .plan-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+    }
+    .plan-box.pro-box { border: 2px solid var(--emerald); }
+    .plan-name { font-family: var(--font-display); font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+    .plan-price { font-family: var(--font-display); font-size: 44px; font-weight: 800; line-height: 1; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+    .plan-cadence { font-size: 14.5px; color: var(--muted); margin-bottom: 24px; }
+    .plan-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .plan-list li { padding-left: 20px; position: relative; }
+    .plan-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid var(--emerald);
+      border-bottom: 2px solid var(--emerald);
+      transform: rotate(-45deg);
+    }
+    .plan-list strong { color: var(--ink); }
+    .plan-ctas { display: flex; flex-direction: column; gap: 10px; }
+
+    /* FAQ */
+    .faq-grid, .fb-grid {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 32px 20px 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      position: relative;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 18px;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--muted);
+    }
+    .faq-list details[open] summary::after { content: "−"; color: var(--emerald); }
+    .faq-list details p {
+      padding: 0 0 20px;
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    /* Feedback Form */
+    .fb-form {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
       padding: 28px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
-    .price-card.featured {
-      border-color: var(--accent);
-      background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), var(--surface));
+    .fb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: #0b0f14;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
     }
-    .price-num { font-size: 38px; font-weight: 800; }
-    .price-num span { font-size: 14px; color: var(--muted); font-weight: 500; }
-    .price-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
-    .price-list li strong { color: var(--text); }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0;
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid var(--emerald);
+      outline-offset: 1px;
+    }
+    .fb-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .fb-note { font-size: 14px; color: var(--emerald); font-weight: 500; display: none; }
+
+    /* Footer */
+    .site-footer {
+      padding: 44px 0;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 14px;
+    }
+    .footer-inner {
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 24px;
     }
-    footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
-    footer a:hover { color: var(--text); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .site-footer a { color: var(--ink); text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .csv-split, .faq-grid, .fb-grid { grid-template-columns: 1fr; gap: 32px; }
+      .perm-grid { grid-template-columns: 1fr; }
+      .perm-col { border-right: none; border-bottom: 1px solid var(--line); padding: 22px 0 !important; }
+      .perm-col:last-child { border-bottom: none; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links a.nav-item { display: none; }
+      .hero { padding: 36px 0 48px; }
+      .kv-grid, .fb-row { grid-template-columns: 1fr; }
+      section.band { padding: 56px 0; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="logo" href="#"><span class="logo-dot"></span>ShopLens</a>
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#feedback">Feedback</a>
-        <a href="privacy.html">Privacy</a>
-        <a class="btn btn-primary" style="padding:8px 16px;font-size:13px;" href="#pricing">Add to Chrome</a>
-      </div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#top" aria-label="ShopLens home">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#141b23" stroke="#283444" stroke-width="2"/>
+          <circle cx="29" cy="29" r="14" stroke="#22c58b" stroke-width="4"/>
+          <circle cx="29" cy="29" r="5.5" fill="#22c58b"/>
+          <path d="M40 40L50 50" stroke="#eff4f9" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <span>ShopLens</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-item" href="#apps-directory">57+ Apps</a>
+        <a class="nav-item" href="#csv-formats">CSV Export</a>
+        <a class="nav-item" href="#compare">Compare</a>
+        <a class="nav-item" href="#pricing">Pricing</a>
+        <a class="nav-item" href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="#pricing">Get ShopLens</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="eyebrow">Chrome Extension for Shopify Sellers &amp; DTC Researchers</span>
-      <h1>Inspect Any Shopify Store’s Tech Stack, Best-Sellers &amp; Catalog in 1 Click</h1>
-      <p>Stop guessing how winning Shopify brands convert. Instantly reveal their theme, 50+ installed apps, top-selling products, pricing range, and export clean CSVs — 100% locally in your browser.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#pricing">Install Free Chrome Extension</a>
-        <a class="btn btn-outline" href="#features">Explore Features</a>
-      </div>
-      <div class="hero-note">Privacy-first · Zero background tracking · Runs only when you click</div>
-    </section>
+  <main id="main-content">
+    <!-- Hero + Live Interactive Extension Popup Simulator -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>See inside any Shopify store in one click.</h1>
+          <p class="hero-lead">
+            ShopLens is a privacy-first Chrome extension for DTC founders, e-commerce agencies, and Shopify sellers. Reveal a store's active theme, 57+ installed apps and tracking pixels, live best-sellers, and export full product catalogs to CSV right in your browser.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pricing">Install Free Extension</a>
+            <a class="btn btn-secondary" href="#apps-directory">Browse 57+ Detected Apps</a>
+          </div>
+          <div class="telemetry-strip" aria-label="Core capabilities">
+            <div>
+              <div class="tel-val">57+</div>
+              <div class="tel-label">App &amp; pixel signatures</div>
+            </div>
+            <div>
+              <div class="tel-val">2 CSVs</div>
+              <div class="tel-label">Analytics &amp; Shopify Import</div>
+            </div>
+            <div>
+              <div class="tel-val">Local</div>
+              <div class="tel-label">Zero background tracking</div>
+            </div>
+          </div>
+        </div>
 
-    <section id="features">
-      <h2 class="section-title">Everything You Need to Reverse-Engineer Winning Stores</h2>
-      <p class="section-sub">Built for dropshippers, DTC founders, and e-commerce agencies doing daily product &amp; competitor research.</p>
-      <div class="grid-3">
-        <div class="card">
-          <h3>🔍 50+ Shopify App &amp; Pixel Detector</h3>
-          <p>Instantly see if a store uses Klaviyo, Loox, Judge.me, Recharge, PageFly, Gorgias, Triple Whale, Meta Pixel, TikTok Pixel, or Klarna — neatly grouped by category.</p>
-        </div>
-        <div class="card">
-          <h3>🏆 Best-Sellers &amp; Pricing Intel</h3>
-          <p>Pull live best-selling products, newest launches, min/median/max price distributions, and discount percentages directly from public storefront data.</p>
-        </div>
-        <div class="card">
-          <h3>📊 1-Click Analytics &amp; Shopify CSV Export</h3>
-          <p>Export clean Excel-ready Analytics CSVs (UTF-8 BOM) or official Shopify Product Import CSVs with SKUs, variants, tags, and image URLs in seconds.</p>
-        </div>
-      </div>
-    </section>
+        <!-- Interactive Chrome Extension Popup Simulator -->
+        <div class="browser-shell" aria-label="Interactive ShopLens Chrome Extension Inspector preview">
+          <div class="chrome-bar">
+            <div class="url-switcher" role="tablist" aria-label="Choose a sample Shopify storefront">
+              <button class="store-pill" type="button" role="tab" aria-selected="true" data-store="nordic">nordicbrew.co</button>
+              <button class="store-pill" type="button" role="tab" aria-selected="false" data-store="kinetix">kinetixgear.com</button>
+            </div>
+            <div class="status-live">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Shopify Detected</span>
+            </div>
+          </div>
 
-    <section id="pricing">
-      <h2 class="section-title">Simple, Transparent Pricing</h2>
-      <p class="section-sub">Start free forever. Upgrade only when you need unlimited full-catalog exports.</p>
-      <div class="pricing-grid">
-        <div class="price-card">
-          <div><strong>Free</strong></div>
-          <div class="price-num">$0 <span>/ forever</span></div>
-          <ul class="price-list">
-            <li>✓ Unlimited Shopify store &amp; theme detection</li>
-            <li>✓ 50+ app &amp; tracking pixel detection</li>
-            <li>✓ Best-sellers &amp; newest products preview</li>
-            <li>✓ Export up to <strong>25 products</strong> to Analytics CSV</li>
-            <li>✓ Save up to 3 stores to Watchlist</li>
-          </ul>
-          <a class="btn btn-outline" href="https://chromewebstore.google.com/" target="_blank" rel="noopener">Install Free</a>
-        </div>
-        <div class="price-card featured">
-          <div><strong>Pro</strong></div>
-          <div class="price-num">$19 <span>/ month (or $149/yr)</span></div>
-          <ul class="price-list">
-            <li>✓ Everything in Free</li>
-            <li>✓ <strong>Unlimited</strong> full-catalog pagination &amp; CSV export</li>
-            <li>✓ Official <strong>Shopify Product Import CSV</strong> format</li>
-            <li>✓ Unlimited saved competitor Watchlist</li>
-            <li>✓ Priority updates &amp; email support</li>
-          </ul>
-          <a class="btn btn-primary" href="https://www.creem.io/test/payment/prod_6dMlkkJsyMGwkcV0pUavtN" target="_blank" rel="noopener">Upgrade to Pro ($19/mo)</a>
-          <a class="btn btn-outline" href="https://www.creem.io/test/payment/prod_3BJvyPrg8cO9ty5hPyUYWE" target="_blank" rel="noopener">Save 35% — Yearly ($149/yr)</a>
+          <div class="ext-tabs" role="tablist" aria-label="Inspector view tabs">
+            <button class="ext-tab" type="button" role="tab" aria-selected="true" data-view="overview">Overview</button>
+            <button class="ext-tab" type="button" role="tab" aria-selected="false" data-view="apps">Apps (<span id="simAppCount">11</span>)</button>
+            <button class="ext-tab" type="button" role="tab" aria-selected="false" data-view="products">Best-Sellers</button>
+            <button class="ext-tab" type="button" role="tab" aria-selected="false" data-view="csv">CSV Output</button>
+          </div>
+
+          <div class="ext-stage" id="simStage"></div>
         </div>
       </div>
     </section>
 
-    <section id="feedback" style="max-width:680px;margin:0 auto 72px;">
-      <h2 class="section-title">Feedback &amp; Issue Tracker</h2>
-      <p class="section-sub">Found a bug, a missing Shopify app signature, or have a feature idea? Send it directly to the developer.</p>
-      <form id="slFbForm" class="card" style="display:flex;flex-direction:column;gap:12px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <label style="font-size:12.5px;color:var(--muted);">Category
-            <select id="slFbCat" style="width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);">
-              <option value="bug">Bug Report</option>
-              <option value="missing-app">Missing Shopify App</option>
-              <option value="feature">Feature Request</option>
-              <option value="billing">Billing / Pro Support</option>
-            </select>
-          </label>
-          <label style="font-size:12.5px;color:var(--muted);">Your Email (optional)
-            <input id="slFbEmail" type="email" placeholder="you@example.com" style="width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);" />
-          </label>
+    <!-- Interactive 57+ Shopify App & Pixel Directory (SEO Long-Tail Powerhouse) -->
+    <section class="band band-alt" id="apps-directory">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Detect 57+ Shopify apps, review widgets, and ad pixels</h2>
+          <p>Filter the live signature library built into ShopLens. Every script fingerprint runs locally on demand when you click the toolbar icon.</p>
         </div>
-        <label style="font-size:12.5px;color:var(--muted);">Message
-          <textarea id="slFbMsg" rows="4" required placeholder="Describe the issue, store URL, or feature you want..." style="width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);font-family:inherit;"></textarea>
-        </label>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="submit" class="btn btn-primary">Submit Issue on GitHub →</button>
-          <button type="button" id="slFbMail" class="btn btn-outline">Send via Email</button>
+
+        <div class="filter-row" id="appFilters" role="group" aria-label="Filter Shopify apps by category">
+          <button class="filter-btn" type="button" aria-pressed="true" data-cat="all">All (57)</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-cat="Email &amp; SMS">Email &amp; SMS</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-cat="Reviews &amp; UGC">Reviews &amp; UGC</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-cat="Upsell &amp; Loyalty">Upsell &amp; Loyalty</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-cat="Subscriptions &amp; BNPL">Subscriptions &amp; BNPL</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-cat="Page Builder &amp; UI">Page Builder &amp; UI</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-cat="Support &amp; Chat">Support &amp; Chat</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-cat="Ads &amp; Analytics">Ads &amp; Analytics</button>
         </div>
-        <div id="slFbNote" style="font-size:12.5px;color:#34d399;display:none;"></div>
-      </form>
+
+        <div class="dir-grid" id="appDirGrid">
+          <!-- Static SEO-crawlable fallback rendered cleanly and enhanced by category filter -->
+          <div class="dir-item" data-cat="Email &amp; SMS"><div class="dir-name">Klaviyo</div><div class="dir-cat">Email &amp; SMS</div></div>
+          <div class="dir-item" data-cat="Email &amp; SMS"><div class="dir-name">Omnisend</div><div class="dir-cat">Email &amp; SMS</div></div>
+          <div class="dir-item" data-cat="Email &amp; SMS"><div class="dir-name">Mailchimp</div><div class="dir-cat">Email &amp; SMS</div></div>
+          <div class="dir-item" data-cat="Email &amp; SMS"><div class="dir-name">Privy</div><div class="dir-cat">Email &amp; SMS</div></div>
+          <div class="dir-item" data-cat="Email &amp; SMS"><div class="dir-name">Attentive</div><div class="dir-cat">Email &amp; SMS</div></div>
+          <div class="dir-item" data-cat="Email &amp; SMS"><div class="dir-name">Postscript SMS</div><div class="dir-cat">Email &amp; SMS</div></div>
+          <div class="dir-item" data-cat="Email &amp; SMS"><div class="dir-name">SMSBump / Yotpo SMS</div><div class="dir-cat">Email &amp; SMS</div></div>
+          <div class="dir-item" data-cat="Email &amp; SMS"><div class="dir-name">PushOwl</div><div class="dir-cat">Email &amp; SMS</div></div>
+          <div class="dir-item" data-cat="Reviews &amp; UGC"><div class="dir-name">Judge.me</div><div class="dir-cat">Reviews &amp; UGC</div></div>
+          <div class="dir-item" data-cat="Reviews &amp; UGC"><div class="dir-name">Loox Reviews</div><div class="dir-cat">Reviews &amp; UGC</div></div>
+          <div class="dir-item" data-cat="Reviews &amp; UGC"><div class="dir-name">Yotpo Reviews</div><div class="dir-cat">Reviews &amp; UGC</div></div>
+          <div class="dir-item" data-cat="Reviews &amp; UGC"><div class="dir-name">Stamped.io</div><div class="dir-cat">Reviews &amp; UGC</div></div>
+          <div class="dir-item" data-cat="Reviews &amp; UGC"><div class="dir-name">Okendo</div><div class="dir-cat">Reviews &amp; UGC</div></div>
+          <div class="dir-item" data-cat="Reviews &amp; UGC"><div class="dir-name">AliReviews</div><div class="dir-cat">Reviews &amp; UGC</div></div>
+          <div class="dir-item" data-cat="Reviews &amp; UGC"><div class="dir-name">Fera Reviews</div><div class="dir-cat">Reviews &amp; UGC</div></div>
+          <div class="dir-item" data-cat="Reviews &amp; UGC"><div class="dir-name">Trustpilot</div><div class="dir-cat">Reviews &amp; UGC</div></div>
+          <div class="dir-item" data-cat="Upsell &amp; Loyalty"><div class="dir-name">ReConvert</div><div class="dir-cat">Upsell &amp; Loyalty</div></div>
+          <div class="dir-item" data-cat="Upsell &amp; Loyalty"><div class="dir-name">Zipify</div><div class="dir-cat">Upsell &amp; Loyalty</div></div>
+          <div class="dir-item" data-cat="Upsell &amp; Loyalty"><div class="dir-name">Bold Commerce</div><div class="dir-cat">Upsell &amp; Loyalty</div></div>
+          <div class="dir-item" data-cat="Upsell &amp; Loyalty"><div class="dir-name">Smile.io Loyalty</div><div class="dir-cat">Upsell &amp; Loyalty</div></div>
+          <div class="dir-item" data-cat="Upsell &amp; Loyalty"><div class="dir-name">LoyaltyLion</div><div class="dir-cat">Upsell &amp; Loyalty</div></div>
+          <div class="dir-item" data-cat="Upsell &amp; Loyalty"><div class="dir-name">Vitals</div><div class="dir-cat">Upsell &amp; Loyalty</div></div>
+          <div class="dir-item" data-cat="Upsell &amp; Loyalty"><div class="dir-name">Hextom Bars</div><div class="dir-cat">Upsell &amp; Loyalty</div></div>
+          <div class="dir-item" data-cat="Upsell &amp; Loyalty"><div class="dir-name">Fomo</div><div class="dir-cat">Upsell &amp; Loyalty</div></div>
+          <div class="dir-item" data-cat="Upsell &amp; Loyalty"><div class="dir-name">Rebuy Engine</div><div class="dir-cat">Upsell &amp; Loyalty</div></div>
+          <div class="dir-item" data-cat="Upsell &amp; Loyalty"><div class="dir-name">Frequently Bought Together</div><div class="dir-cat">Upsell &amp; Loyalty</div></div>
+          <div class="dir-item" data-cat="Subscriptions &amp; BNPL"><div class="dir-name">Recharge Subscriptions</div><div class="dir-cat">Subscriptions &amp; BNPL</div></div>
+          <div class="dir-item" data-cat="Subscriptions &amp; BNPL"><div class="dir-name">Skio Subscriptions</div><div class="dir-cat">Subscriptions &amp; BNPL</div></div>
+          <div class="dir-item" data-cat="Subscriptions &amp; BNPL"><div class="dir-name">Appstle Subscriptions</div><div class="dir-cat">Subscriptions &amp; BNPL</div></div>
+          <div class="dir-item" data-cat="Subscriptions &amp; BNPL"><div class="dir-name">Klarna</div><div class="dir-cat">Subscriptions &amp; BNPL</div></div>
+          <div class="dir-item" data-cat="Subscriptions &amp; BNPL"><div class="dir-name">Afterpay / Clearpay</div><div class="dir-cat">Subscriptions &amp; BNPL</div></div>
+          <div class="dir-item" data-cat="Subscriptions &amp; BNPL"><div class="dir-name">Affirm</div><div class="dir-cat">Subscriptions &amp; BNPL</div></div>
+          <div class="dir-item" data-cat="Subscriptions &amp; BNPL"><div class="dir-name">Sezzle</div><div class="dir-cat">Subscriptions &amp; BNPL</div></div>
+          <div class="dir-item" data-cat="Subscriptions &amp; BNPL"><div class="dir-name">Shop Pay</div><div class="dir-cat">Subscriptions &amp; BNPL</div></div>
+          <div class="dir-item" data-cat="Page Builder &amp; UI"><div class="dir-name">PageFly</div><div class="dir-cat">Page Builder &amp; UI</div></div>
+          <div class="dir-item" data-cat="Page Builder &amp; UI"><div class="dir-name">GemPages</div><div class="dir-cat">Page Builder &amp; UI</div></div>
+          <div class="dir-item" data-cat="Page Builder &amp; UI"><div class="dir-name">Shogun</div><div class="dir-cat">Page Builder &amp; UI</div></div>
+          <div class="dir-item" data-cat="Page Builder &amp; UI"><div class="dir-name">EComposer</div><div class="dir-cat">Page Builder &amp; UI</div></div>
+          <div class="dir-item" data-cat="Page Builder &amp; UI"><div class="dir-name">Weglot Translate</div><div class="dir-cat">Page Builder &amp; UI</div></div>
+          <div class="dir-item" data-cat="Page Builder &amp; UI"><div class="dir-name">Langify</div><div class="dir-cat">Page Builder &amp; UI</div></div>
+          <div class="dir-item" data-cat="Page Builder &amp; UI"><div class="dir-name">Boost AI Search</div><div class="dir-cat">Page Builder &amp; UI</div></div>
+          <div class="dir-item" data-cat="Support &amp; Chat"><div class="dir-name">Gorgias</div><div class="dir-cat">Support &amp; Chat</div></div>
+          <div class="dir-item" data-cat="Support &amp; Chat"><div class="dir-name">Tidio Chat</div><div class="dir-cat">Support &amp; Chat</div></div>
+          <div class="dir-item" data-cat="Support &amp; Chat"><div class="dir-name">Zendesk</div><div class="dir-cat">Support &amp; Chat</div></div>
+          <div class="dir-item" data-cat="Support &amp; Chat"><div class="dir-name">Intercom</div><div class="dir-cat">Support &amp; Chat</div></div>
+          <div class="dir-item" data-cat="Support &amp; Chat"><div class="dir-name">Shopify Inbox</div><div class="dir-cat">Support &amp; Chat</div></div>
+          <div class="dir-item" data-cat="Support &amp; Chat"><div class="dir-name">AfterShip Tracking</div><div class="dir-cat">Support &amp; Chat</div></div>
+          <div class="dir-item" data-cat="Support &amp; Chat"><div class="dir-name">ParcelPanel</div><div class="dir-cat">Support &amp; Chat</div></div>
+          <div class="dir-item" data-cat="Ads &amp; Analytics"><div class="dir-name">Meta Pixel (Facebook)</div><div class="dir-cat">Ads &amp; Analytics</div></div>
+          <div class="dir-item" data-cat="Ads &amp; Analytics"><div class="dir-name">TikTok Pixel</div><div class="dir-cat">Ads &amp; Analytics</div></div>
+          <div class="dir-item" data-cat="Ads &amp; Analytics"><div class="dir-name">Google Tag Manager</div><div class="dir-cat">Ads &amp; Analytics</div></div>
+          <div class="dir-item" data-cat="Ads &amp; Analytics"><div class="dir-name">Google Analytics 4</div><div class="dir-cat">Ads &amp; Analytics</div></div>
+          <div class="dir-item" data-cat="Ads &amp; Analytics"><div class="dir-name">Pinterest Tag</div><div class="dir-cat">Ads &amp; Analytics</div></div>
+          <div class="dir-item" data-cat="Ads &amp; Analytics"><div class="dir-name">Snapchat Pixel</div><div class="dir-cat">Ads &amp; Analytics</div></div>
+          <div class="dir-item" data-cat="Ads &amp; Analytics"><div class="dir-name">Hotjar</div><div class="dir-cat">Ads &amp; Analytics</div></div>
+          <div class="dir-item" data-cat="Ads &amp; Analytics"><div class="dir-name">Microsoft Clarity</div><div class="dir-cat">Ads &amp; Analytics</div></div>
+          <div class="dir-item" data-cat="Ads &amp; Analytics"><div class="dir-name">Triple Whale</div><div class="dir-cat">Ads &amp; Analytics</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual CSV Export Specification -->
+    <section class="band" id="csv-formats">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Two clean CSV schemas built for real e-commerce workflows</h2>
+          <p>Download spreadsheets formatted directly for competitor price modeling in Excel or direct catalog staging in Shopify Admin.</p>
+        </div>
+
+        <div class="csv-split">
+          <div class="csv-modes" role="tablist" aria-label="CSV format options">
+            <button class="csv-mode-btn" type="button" role="tab" aria-selected="true" data-csv="analytics">
+              <span class="csv-mode-title">Analytics CSV (UTF-8 BOM)</span>
+              <span class="csv-mode-desc">Free up to 25 SKUs, unlimited on Pro. Clean pricing, discount %, variant count, tags, and URLs for Excel or Sheets.</span>
+            </button>
+            <button class="csv-mode-btn" type="button" role="tab" aria-selected="false" data-csv="shopify">
+              <span class="csv-mode-title">Shopify Product Import CSV (Pro)</span>
+              <span class="csv-mode-desc">Full pagination across hundreds of SKUs formatted with Handle, Body HTML, Option1 Name/Value, Variant SKU, Price, and Image Src.</span>
+            </button>
+          </div>
+
+          <div class="csv-stage">
+            <div class="csv-stage-head">
+              <h3 id="csvTitle">Analytics CSV — UTF-8 BOM Spreadsheet</h3>
+              <span class="mono" style="font-size:12.5px;color:var(--emerald);" id="csvBadge">Included in Free &amp; Pro</span>
+            </div>
+            <pre class="csv-code" id="csvPreview"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local-First Privacy Architecture -->
+    <section class="band band-alt" id="privacy-arch">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Minimal Manifest V3 permissions, zero passive tracking</h2>
+          <p>Most competitor-spy Chrome extensions inject scripts on every website you visit and phone home your browsing history. ShopLens stays dormant until clicked.</p>
+        </div>
+
+        <div class="perm-grid">
+          <div class="perm-col">
+            <span class="perm-code">activeTab + scripting</span>
+            <h3>Runs strictly on click</h3>
+            <p>ShopLens only reads the currently active tab's public Shopify metadata and script tags after you explicitly click the toolbar icon.</p>
+          </div>
+          <div class="perm-col">
+            <span class="perm-code">chrome.storage.local</span>
+            <h3>Watchlist stays on your device</h3>
+            <p>Saved competitor stores and your optional Pro license key live inside local browser storage. No external analytics or user accounts.</p>
+          </div>
+          <div class="perm-col">
+            <span class="perm-code">downloads</span>
+            <h3>Client-side CSV assembly</h3>
+            <p>Product tables are paginated and serialized into UTF-8 BOM CSV files directly in your browser and saved straight to your disk.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competitor Comparison Table -->
+    <section class="band" id="compare">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>How ShopLens compares to other Shopify inspector extensions</h2>
+          <p>Built for operators who want fast theme, app, and catalog telemetry without mandatory signups or opaque subscription tiers.</p>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="col-sl">ShopLens</th>
+                <th>Koala Inspector</th>
+                <th>PPSPY</th>
+                <th>Commerce Inspector</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pro pricing</td>
+                <td class="col-sl mono">$19 / mo or $149 / yr</td>
+                <td class="mono">$19.99–$49.99 / mo</td>
+                <td class="mono">$19.90–$99 / mo</td>
+                <td class="mono">$49+ / mo</td>
+              </tr>
+              <tr>
+                <td>Account required to inspect</td>
+                <td class="col-sl">No — works immediately</td>
+                <td>Account required for exports</td>
+                <td>Account required</td>
+                <td>Account required</td>
+              </tr>
+              <tr>
+                <td>Theme &amp; 57+ app/pixel detection</td>
+                <td class="col-sl">Unlimited on Free &amp; Pro</td>
+                <td>Included</td>
+                <td>Included</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <td>Official Shopify Import CSV</td>
+                <td class="col-sl">Full catalog export on Pro</td>
+                <td>Limited / higher tiers</td>
+                <td>Paid tiers</td>
+                <td>Not native</td>
+              </tr>
+              <tr>
+                <td>Zero background tracking</td>
+                <td class="col-sl">100% local activeTab execution</td>
+                <td>Cloud-synced</td>
+                <td>Cloud-synced</td>
+                <td>Cloud-synced</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-footnote">Competitor tiers reflect publicly listed pricing as of 2026 and may change over time.</p>
+      </div>
+    </section>
+
+    <!-- Transparent Pricing (Preserving exact Creem Payment Links) -->
+    <section class="band band-alt" id="pricing">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Simple, transparent pricing</h2>
+          <p>Inspect unlimited stores free forever. Upgrade to Pro when you need full-catalog pagination, Shopify Import CSVs, and unlimited Watchlist tracking.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="plan-box">
+            <div class="plan-name">ShopLens Free</div>
+            <div class="plan-price">$0</div>
+            <div class="plan-cadence">Free forever, no account required</div>
+            <ul class="plan-list">
+              <li>Unlimited Shopify store and theme detection</li>
+              <li>Full <strong>57+ app and tracking pixel</strong> detection</li>
+              <li>Best-sellers and newest products preview</li>
+              <li>Export up to <strong>25 products</strong> to Analytics CSV</li>
+              <li>Save up to 3 stores to local Watchlist</li>
+            </ul>
+            <div class="plan-ctas">
+              <a class="btn btn-secondary" href="https://chromewebstore.google.com/" target="_blank" rel="noopener">Install Free on Chrome Web Store</a>
+            </div>
+          </div>
+
+          <div class="plan-box pro-box">
+            <div class="plan-name">ShopLens Pro</div>
+            <div class="plan-price">$19</div>
+            <div class="plan-cadence">per month, or $149 per year (save 35%)</div>
+            <ul class="plan-list">
+              <li>Everything in Free</li>
+              <li><strong>Unlimited</strong> full-catalog pagination and CSV export</li>
+              <li>Official <strong>Shopify Product Import CSV</strong> schema</li>
+              <li>Unlimited saved competitor Watchlist stores</li>
+              <li>Priority signature updates and email support</li>
+            </ul>
+            <div class="plan-ctas">
+              <a class="btn btn-primary" href="https://www.creem.io/test/payment/prod_6dMlkkJsyMGwkcV0pUavtN" target="_blank" rel="noopener">Upgrade to Pro ($19/mo)</a>
+              <a class="btn btn-secondary" href="https://www.creem.io/test/payment/prod_3BJvyPrg8cO9ty5hPyUYWE" target="_blank" rel="noopener">Save 35% — Yearly ($149/yr)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="band" id="faq">
+      <div class="wrap faq-grid">
+        <div class="sec-head" style="margin-bottom:0;">
+          <h2>Frequently asked questions</h2>
+          <p>Technical details on Shopify detection accuracy, privacy permissions, CSV formatting, and Pro licensing.</p>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>How does ShopLens detect Shopify themes and installed apps?</summary>
+            <p>When you click the ShopLens icon, it inspects the active tab's publicly rendered storefront metadata, script tags, and window signatures locally against our database of 57+ Shopify apps, review widgets, subscriptions, BNPL providers, and ad pixels.</p>
+          </details>
+          <details>
+            <summary>Does ShopLens track my browsing history or send store URLs to a server?</summary>
+            <p>No. ShopLens is built on Chrome Manifest V3 using only activeTab, storage, and downloads permissions. It does not inject background scripts on pages you do not inspect and never transmits your browsing history or inspected store data to external servers.</p>
+          </details>
+          <details>
+            <summary>What is the difference between Analytics CSV and Shopify Product Import CSV?</summary>
+            <p>Analytics CSV (Free up to 25 products, unlimited on Pro) exports spreadsheet columns with UTF-8 BOM encoding for Excel and Google Sheets: title, vendor, product type, price range, discount percentage, variants, and tags. Official Shopify Product Import CSV (Pro) formats handles, HTML descriptions, option values, SKUs, and image URLs for Shopify's native importer.</p>
+          </details>
+          <details>
+            <summary>How does ShopLens compare to Koala Inspector or PPSPY?</summary>
+            <p>ShopLens requires no account wall for store and app detection, executes 100% locally without harvesting your browsing history, includes 57+ categorized app and pixel signatures out of the box, and keeps Pro transparent at $19/month or $149/year with official Shopify Import CSV export.</p>
+          </details>
+          <details>
+            <summary>Can ShopLens inspect stores that disable public /products.json endpoints?</summary>
+            <p>ShopLens reads only publicly accessible storefront data. If a merchant blocks public catalog JSON endpoints, theme and installed app or pixel detection still work from the rendered page, while product export respects the storefront's public access rules.</p>
+          </details>
+          <details>
+            <summary>How do I activate ShopLens Pro after purchasing?</summary>
+            <p>Checkout and tax invoices are processed securely by Creem.io (Merchant of Record). Immediately after checkout, you receive a license key that you paste into the Pro tab inside the ShopLens Chrome popup to unlock unlimited full-catalog exports and unlimited Watchlist slots.</p>
+          </details>
+          <details>
+            <summary>What if a Shopify app I care about is missing from the detector?</summary>
+            <p>Use the Missing Shopify App form below or email <a href="mailto:support@meloza.app" style="color:var(--emerald);">support@meloza.app</a> with an example storefront URL. New verified script signatures are added regularly in extension updates.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback & Missing App Form -->
+    <section class="band band-alt" id="feedback">
+      <div class="wrap fb-grid">
+        <div class="sec-head" style="margin-bottom:0;">
+          <h2>Report a missing Shopify app or request a feature</h2>
+          <p>Spotted an undetected app script or want another CSV column? Send it directly to the maintainer.</p>
+        </div>
+
+        <form id="slFbForm" class="fb-form">
+          <div class="fb-row">
+            <div class="field">
+              <label for="slFbCat">Category</label>
+              <select id="slFbCat">
+                <option value="bug">Bug Report</option>
+                <option value="missing-app">Missing Shopify App</option>
+                <option value="feature">Feature Request</option>
+                <option value="billing">Billing / Pro Support</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="slFbEmail">Your Email (optional)</label>
+              <input id="slFbEmail" type="email" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="slFbMsg">Message</label>
+            <textarea id="slFbMsg" rows="4" required placeholder="Describe the issue, storefront URL, or Shopify app signature you want added..."></textarea>
+          </div>
+          <div class="fb-actions">
+            <button type="submit" class="btn btn-primary">Submit Issue on GitHub</button>
+            <button type="button" id="slFbMail" class="btn btn-secondary">Send via Email</button>
+          </div>
+          <div id="slFbNote" class="fb-note" role="status" aria-live="polite"></div>
+        </form>
+      </div>
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div style="color:var(--ink);font-family:var(--font-display);font-weight:700;margin-bottom:4px;">ShopLens (shoplens.meloza.app)</div>
+        <div>© 2026 ShopLens. Independent tool, not affiliated with Shopify Inc. Support: <a href="mailto:support@meloza.app">support@meloza.app</a></div>
+      </div>
+      <div class="footer-links" aria-label="Footer links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="https://github.com/zhanghucheng/shoplens-extension" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://meloza.app/">QuotePulse (Quotes &amp; Invoices)</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    (function() {
+    (function () {
+      const STORES = {
+        nordic: {
+          domain: "nordicbrew.co",
+          theme: "Prestige v9.4 (Custom)",
+          currency: "USD",
+          catalogCount: "84 products",
+          minPrice: "$18.00",
+          medianPrice: "$42.00",
+          maxPrice: "$295.00",
+          medianPct: 38,
+          apps: [
+            { name: "Klaviyo", cat: "Email & SMS" },
+            { name: "Postscript SMS", cat: "Email & SMS" },
+            { name: "Okendo", cat: "Reviews & UGC" },
+            { name: "Recharge Subscriptions", cat: "Subscriptions & BNPL" },
+            { name: "Shop Pay", cat: "Subscriptions & BNPL" },
+            { name: "Rebuy Engine", cat: "Upsell & Loyalty" },
+            { name: "Gorgias", cat: "Support & Chat" },
+            { name: "Meta Pixel (Facebook)", cat: "Ads & Analytics" },
+            { name: "TikTok Pixel", cat: "Ads & Analytics" },
+            { name: "Triple Whale", cat: "Ads & Analytics" },
+            { name: "Google Analytics 4", cat: "Ads & Analytics" }
+          ],
+          products: [
+            { title: "Single-Origin Espresso Roast (2lb)", price: "$38.00", disc: "-15% Sub" },
+            { title: "Precision Pour-Over Kettle 0.9L", price: "$145.00", disc: "Best-seller" },
+            { title: "Conical Burr Hand Grinder", price: "$92.00", disc: "-12%" },
+            { title: "Tasting Flight Bundle (4 × 250g)", price: "$54.00", disc: "-20%" }
+          ],
+          csv: `Handle,Title,Vendor,Variant SKU,Variant Price,Compare At Price
+espresso-roast-2lb,"Single-Origin Espresso Roast (2lb)",Nordic Brew,NB-ESP-02,38.00,44.00
+pour-over-kettle-09l,"Precision Pour-Over Kettle 0.9L",Nordic Brew,NB-KTL-09,145.00,
+burr-hand-grinder,"Conical Burr Hand Grinder",Nordic Brew,NB-GRD-01,92.00,105.00
+tasting-flight-4pk,"Tasting Flight Bundle (4 x 250g)",Nordic Brew,NB-FLT-04,54.00,68.00`
+        },
+        kinetix: {
+          domain: "kinetixgear.com",
+          theme: "Impulse v7.3",
+          currency: "USD",
+          catalogCount: "142 products",
+          minPrice: "$24.00",
+          medianPrice: "$78.00",
+          maxPrice: "$340.00",
+          medianPct: 48,
+          apps: [
+            { name: "Klaviyo", cat: "Email & SMS" },
+            { name: "Attentive", cat: "Email & SMS" },
+            { name: "Loox Reviews", cat: "Reviews & UGC" },
+            { name: "PageFly", cat: "Page Builder & UI" },
+            { name: "Klarna", cat: "Subscriptions & BNPL" },
+            { name: "Afterpay / Clearpay", cat: "Subscriptions & BNPL" },
+            { name: "Zipify", cat: "Upsell & Loyalty" },
+            { name: "AfterShip Tracking", cat: "Support & Chat" },
+            { name: "Meta Pixel (Facebook)", cat: "Ads & Analytics" },
+            { name: "Microsoft Clarity", cat: "Ads & Analytics" }
+          ],
+          products: [
+            { title: "Carbon Trail Running Pack 12L", price: "$128.00", disc: "Best-seller" },
+            { title: "Merino Base Layer Crew", price: "$84.00", disc: "-16%" },
+            { title: "Ultralight Compression Shorts", price: "$58.00", disc: "New" },
+            { title: "Magnetic Hydration Flask 750ml", price: "$36.00", disc: "-10%" }
+          ],
+          csv: `Handle,Title,Vendor,Variant SKU,Variant Price,Compare At Price
+carbon-trail-pack-12l,"Carbon Trail Running Pack 12L",Kinetix,KX-PCK-12,128.00,
+merino-base-crew,"Merino Base Layer Crew",Kinetix,KX-MRN-M,84.00,100.00
+compression-shorts,"Ultralight Compression Shorts",Kinetix,KX-SHR-L,58.00,
+hydration-flask-750,"Magnetic Hydration Flask 750ml",Kinetix,KX-FLK-75,36.00,40.00`
+        }
+      };
+
+      const CSV_SCHEMAS = {
+        analytics: {
+          title: "Analytics CSV — UTF-8 BOM Spreadsheet",
+          badge: "Free (25 SKUs) / Pro (Unlimited)",
+          sample: `Title,Vendor,Type,Price Min,Price Max,Compare At,Discount %,Variants,Tags,URL
+"Single-Origin Espresso Roast",Nordic Brew,Coffee,22.00,38.00,44.00,14%,3,"espresso,whole-bean,subscription",https://nordicbrew.co/products/espresso-roast
+"Precision Pour-Over Kettle",Nordic Brew,Hardware,145.00,145.00,,0%,2,"kettle,brewing,matte-black",https://nordicbrew.co/products/pour-over-kettle
+"Conical Burr Hand Grinder",Nordic Brew,Hardware,92.00,92.00,105.00,12%,1,"grinder,manual,travel",https://nordicbrew.co/products/burr-grinder`
+        },
+        shopify: {
+          title: "Official Shopify Product Import CSV",
+          badge: "ShopLens Pro ($19/mo or $149/yr)",
+          sample: `Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Variant SKU,Variant Price,Image Src
+espresso-roast,"Single-Origin Espresso Roast","<p>Small-batch washed Ethiopian blend.</p>",Nordic Brew,Coffee,"espresso,whole-bean",TRUE,Bag Size,2lb Bag,NB-ESP-02,38.00,https://cdn.shopify.com/s/files/1/espresso.jpg
+pour-over-kettle,"Precision Pour-Over Kettle","<p>Gooseneck temperature control kettle.</p>",Nordic Brew,Hardware,"kettle,brewing",TRUE,Finish,Matte Black,NB-KTL-09,145.00,https://cdn.shopify.com/s/files/1/kettle.jpg`
+        }
+      };
+
+      let activeStore = "nordic";
+      let activeView = "overview";
+
+      function renderSim() {
+        const s = STORES[activeStore];
+        document.getElementById("simAppCount").textContent = s.apps.length;
+        const stage = document.getElementById("simStage");
+
+        if (activeView === "overview") {
+          stage.innerHTML = `
+            <div class="kv-grid">
+              <div class="kv-cell"><div class="kv-k">Detected Theme</div><div class="kv-v">${s.theme}</div></div>
+              <div class="kv-cell"><div class="kv-k">Public Catalog</div><div class="kv-v">${s.catalogCount}</div></div>
+              <div class="kv-cell"><div class="kv-k">Apps &amp; Pixels Found</div><div class="kv-v">${s.apps.length} verified</div></div>
+              <div class="kv-cell"><div class="kv-k">Store Currency</div><div class="kv-v">${s.currency}</div></div>
+            </div>
+            <div class="price-band">
+              <div class="price-band-head"><span>Catalog Price Distribution</span><span class="mono">Min / Median / Max</span></div>
+              <div class="price-bar-track"><div class="price-bar-fill" style="width:${s.medianPct}%;"></div></div>
+              <div class="price-nums"><span>${s.minPrice}</span><span>Median ${s.medianPrice}</span><span>${s.maxPrice}</span></div>
+            </div>
+            <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Top detected stack</div>
+            <div class="app-chip-grid">
+              ${s.apps.slice(0, 6).map((a) => `<div class="app-chip"><span>${a.name}</span><span class="cat">${a.cat}</span></div>`).join("")}
+            </div>
+          `;
+        } else if (activeView === "apps") {
+          stage.innerHTML = `
+            <div style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">Matched script &amp; pixel signatures on <span class="mono" style="color:var(--ink);">${s.domain}</span></div>
+            <div class="app-chip-grid">
+              ${s.apps.map((a) => `<div class="app-chip"><span>${a.name}</span><span class="cat">${a.cat}</span></div>`).join("")}
+            </div>
+          `;
+        } else if (activeView === "products") {
+          stage.innerHTML = `
+            <table class="sku-table">
+              <thead><tr><th>Best-selling SKU</th><th class="num">Price</th><th class="num">Signal</th></tr></thead>
+              <tbody>
+                ${s.products.map((p) => `<tr><td>${p.title}</td><td class="num">${p.price}</td><td class="num"><span class="disc-tag">${p.disc}</span></td></tr>`).join("")}
+              </tbody>
+            </table>
+          `;
+        } else {
+          stage.innerHTML = `
+            <div style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">Generated locally from <span class="mono" style="color:var(--ink);">https://${s.domain}/products.json</span></div>
+            <pre class="csv-code">${s.csv}</pre>
+          `;
+        }
+      }
+
+      document.querySelectorAll(".store-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".store-pill").forEach((b) => b.setAttribute("aria-selected", "false"));
+          btn.setAttribute("aria-selected", "true");
+          activeStore = btn.dataset.store;
+          renderSim();
+        });
+      });
+
+      document.querySelectorAll(".ext-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".ext-tab").forEach((b) => b.setAttribute("aria-selected", "false"));
+          btn.setAttribute("aria-selected", "true");
+          activeView = btn.dataset.view;
+          renderSim();
+        });
+      });
+
+      // 57-App Directory Category Filter
+      const dirItems = Array.from(document.querySelectorAll("#appDirGrid .dir-item"));
+      document.querySelectorAll("#appFilters .filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#appFilters .filter-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          const cat = btn.dataset.cat;
+          dirItems.forEach((el) => {
+            el.style.display = (cat === "all" || el.dataset.cat === cat) ? "" : "none";
+          });
+        });
+      });
+
+      // CSV Format Switcher
+      function renderCsv(mode) {
+        const c = CSV_SCHEMAS[mode];
+        document.getElementById("csvTitle").textContent = c.title;
+        document.getElementById("csvBadge").textContent = c.badge;
+        document.getElementById("csvPreview").textContent = c.sample;
+      }
+      document.querySelectorAll(".csv-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".csv-mode-btn").forEach((b) => b.setAttribute("aria-selected", "false"));
+          btn.setAttribute("aria-selected", "true");
+          renderCsv(btn.dataset.csv);
+        });
+      });
+
+      // Feedback form handler (preserved GitHub Issues + Email workflow)
       const form = document.getElementById("slFbForm");
       const getVal = () => ({
         cat: document.getElementById("slFbCat").value,
@@ -281,24 +1538,18 @@
         const label = encodeURIComponent(cat === "bug" ? "bug" : "user-feedback");
         window.open(`https://github.com/zhanghucheng/shoplens-extension/issues/new?title=${title}&body=${body}&labels=${label}`, "_blank", "noopener");
         const n = document.getElementById("slFbNote");
-        n.textContent = "Opened pre-filled GitHub Issue! Thank you for your feedback.";
+        n.textContent = "Opened pre-filled GitHub Issue. Thank you for your feedback.";
         n.style.display = "block";
       });
       document.getElementById("slFbMail").addEventListener("click", () => {
         const { cat, msg } = getVal();
-        if (!msg) return alert("Please enter your message first.");
+        if (!msg) { alert("Please enter your message first."); return; }
         location.href = `mailto:support@meloza.app?subject=${encodeURIComponent("[ShopLens " + cat + "]")}&body=${encodeURIComponent(msg)}`;
       });
+
+      renderSim();
+      renderCsv("analytics");
     })();
   </script>
-
-  <footer class="container">
-    <div>© 2026 ShopLens (meloza.app). Independent tool, not affiliated with Shopify Inc. · Support: <a href="mailto:support@meloza.app" style="margin-left:4px;">support@meloza.app</a></div>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms</a>
-      <a href="https://github.com/zhanghucheng/shoplens-extension">GitHub</a>
-    </div>
-  </footer>
 </body>
 </html>
