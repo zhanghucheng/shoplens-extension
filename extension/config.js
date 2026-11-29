@@ -11,6 +11,6 @@ export const CONFIG = {
   CREEM_VALIDATE_ENDPOINT: "https://api.creem.io/v1/licenses/validate",
   // Optional: set your own lightweight Cloudflare Worker proxy URL for Creem API key security
   LICENSE_PROXY_URL: "",
-  LANDING_URL: "https://YOUR_GITHUB_USERNAME.github.io/shoplens-extension/",
+  LANDING_URL: "https://zhanghucheng.github.io/shoplens-extension/",
   SUPPORT_EMAIL: "support@shoplens.app"
 };
