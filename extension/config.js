@@ -4,11 +4,11 @@ export const CONFIG = {
   VERSION: "1.0.0",
   FREE_EXPORT_LIMIT: 25,
   FREE_WATCHLIST_LIMIT: 3,
-  // Creem.io reusable Payment Links (Test Mode; switch to Live Mode URLs after KYC approval)
-  CREEM_CHECKOUT_MONTHLY_URL: "https://www.creem.io/test/payment/prod_6dMlkkJsyMGwkcV0pUavtN",
-  CREEM_CHECKOUT_YEARLY_URL: "https://www.creem.io/test/payment/prod_3BJvyPrg8cO9ty5hPyUYWE",
-  // Creem license validation endpoint (Test Mode)
-  CREEM_VALIDATE_ENDPOINT: "https://test-api.creem.io/v1/licenses/validate",
+  // Creem.io reusable Payment Links (Live Mode)
+  CREEM_CHECKOUT_MONTHLY_URL: "https://www.creem.io/payment/prod_7ZDOWSBeotpId5KS1ewANf",
+  CREEM_CHECKOUT_YEARLY_URL: "https://www.creem.io/payment/prod_5poKfFLgqibzw3RchlQg3y",
+  // Creem license validation endpoint (Live Mode)
+  CREEM_VALIDATE_ENDPOINT: "https://api.creem.io/v1/licenses/validate",
   // Optional: set your own lightweight Cloudflare Worker proxy URL for Creem API key security
   LICENSE_PROXY_URL: "",
   LANDING_URL: "https://shoplens.meloza.app/",
